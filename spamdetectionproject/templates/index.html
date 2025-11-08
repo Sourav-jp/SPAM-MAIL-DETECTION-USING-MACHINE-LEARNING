@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spam Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>📩 Spam Detection System</h1>
+   <form action="/predict" method="POST" enctype="multipart/form-data">
+  <textarea name="message" placeholder="Enter your message here..."></textarea>
+  
+  <p>OR</p>
+  
+  <input type="file" name="file" accept=".txt">
+  
+  <div class="btn-group">
+    <button type="submit">Check</button>
+    <button type="reset" class="clear-btn">Clear</button>
+  </div>
+</form>
+
+
+    {% if prediction %}
+      <div class="result {% if prediction == 'Spam' %}spam{% else %}ham{% endif %}">
+        {% if prediction == 'Spam' %}
+          🚨 <strong>Spam Message Detected!</strong>
+        {% else %}
+          ✅ <strong>Not Spam</strong>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
